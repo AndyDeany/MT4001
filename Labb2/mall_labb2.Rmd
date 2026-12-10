@@ -1,20 +1,61 @@
 ---
 title: "Laboration 2"
-author: "Förnamn Efternamn"
+author: "Andrew Dean & Ekaterina Kershinskaia"
 date: "`r Sys.Date()`"
-output: 
-  pdf_document:
+output:
+  pdf_document: default
+  html_document:
     fig_caption: yes
+    theme: darkly
+    highlight: zenburn
+    css: ../styles.css
 ---
+\renewcommand{\figurename}{Figur}
+\renewcommand{\tablename}{Tabell}
 
-# Sammanfattning
-I detta inledande stycke ska du förklara vad labben går ut på, utan att gå in
-på detaljer.
+# Uppgift 1.1
 
-# Uppgift 1
-Text. Använd underrubriker för delfrågor om du tycker det är motiverat.
+1. Sommaren delas i tvådagarsperioder för att undvika att väder variationen ska
+påverka resultater. Till exempel, om man istället singlar en slant för att
+bestämma dagarna för molnsåddning, och man råkar har fler dagar med moldsådd i
+Juni (som kanske har ökad mängder naturlig regn) kan det gör resultaterna
+biased.
 
-# Uppgift 2
-Mer text. Använd underrubriker för delfrågor om du tycker det är motiverat.
+2. Dagen som för målnsåddning från en tvådagarsperiod väljs slumpmässigt
+för att undvika att förseningar i påverkningarna av molnsådd ska syns i
+resultatet. Om man till exempel genomför molnsådd alltid på första dagen,
+och den tar ett dyng innan den gör något, kommer det ser ut som att
+de icke-molnsådda dagar har mer regn.
 
-Et cetera om det är fler än 2 uppgifter.
+3. För att avgöra om molnsådd ökar mängden nederbörd måste vi göra en
+hypotestest, då vi jämföra medelvärdet av de molnsådda dagar med
+de icke-molnsådda dagar. [todo: why]
+
+
+# Uppgift 1.2
+
+```{r}
+plot_hist_qq <- function(d1, d2, d3) {
+  old_par <- par(mfcol = c(2,3))  # 2 rader, 3 kolonner
+  for (d in list(d1, d2, d3)) {
+    hist(d, main = sprintf("Histogram, n=%d", length(d)),
+         xlab = "Värde", ylab = "Frekvens")
+    qqnorm(d, main = sprintf("Q-Q plot, n=%d", length(d)),
+           xlab = "Teoretiska Kvantiler", ylab = "Stickprovskvantiler")
+    qqline(d)
+  }
+  par(old_par) # säg åt R att sluta förvänta sig fler plottar till samma fönster
+}
+
+plot_box <- function(d1, d2, d3) {
+  boxplot(d1, d2, d3,
+          names = c(sprintf("n=%d", length(d1)), 
+                    sprintf("n=%d", length(d2)), sprintf("n=%d", length(d3))),
+          main = "Boxplottar av olika antal observationer",
+          xlab = "Stickprovsstorlek", ylab = "Värde",
+          col = c("#4fc3f7", "#81c784", "#ffb74d"))
+}
+```
+
+
+
