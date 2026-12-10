@@ -3,12 +3,12 @@ title: "Laboration 2"
 author: "Andrew Dean & Ekaterina Kershinskaia"
 date: "`r Sys.Date()`"
 output:
-  pdf_document: default
   html_document:
     fig_caption: yes
     theme: darkly
     highlight: zenburn
     css: ../styles.css
+  pdf_document: default
 ---
 \renewcommand{\figurename}{Figur}
 \renewcommand{\tablename}{Tabell}
@@ -35,9 +35,9 @@ de icke-molnsådda dagar. [todo: why]
 # Uppgift 1.2
 
 ```{r}
-plot_hist_qq <- function(d1, d2, d3) {
-  old_par <- par(mfcol = c(2,3))  # 2 rader, 3 kolonner
-  for (d in list(d1, d2, d3)) {
+plot_hist_qq <- function(d1, d2) {
+  old_par <- par(mfcol = c(2,2))  # 2 rader, 3 kolonner
+  for (d in list(d1, d2)) {
     hist(d, main = sprintf("Histogram, n=%d", length(d)),
          xlab = "Värde", ylab = "Frekvens")
     qqnorm(d, main = sprintf("Q-Q plot, n=%d", length(d)),
@@ -47,15 +47,38 @@ plot_hist_qq <- function(d1, d2, d3) {
   par(old_par) # säg åt R att sluta förvänta sig fler plottar till samma fönster
 }
 
-plot_box <- function(d1, d2, d3) {
-  boxplot(d1, d2, d3,
-          names = c(sprintf("n=%d", length(d1)), 
-                    sprintf("n=%d", length(d2)), sprintf("n=%d", length(d3))),
+plot_box <- function(d1, d2) {
+  boxplot(d1, d2,
+          names = c(sprintf("n=%d", length(d1)), sprintf("n=%d", length(d2))),
           main = "Boxplottar av olika antal observationer",
           xlab = "Stickprovsstorlek", ylab = "Värde",
-          col = c("#4fc3f7", "#81c784", "#ffb74d"))
+          col = c("#4fc3f7", "#ffb74d"))
 }
 ```
 
+```{r}
+arizona <- read.csv("arizona.csv", header = FALSE)
+year <- arizona$V1
+seed <- arizona$V2
+nonseed <- arizona$V3
+```
 
+```{r}
+plot_hist_qq(seed, nonseed)
+```
 
+```{r}
+boxplot(seed, nonseed)
+```
+
+1. Datamaterialet ser exponentialfördelade ut, vilket är rimligt eftersom
+vatten samlar i molnen till det börjar regnar, då allt vatten faller ner.
+
+2. Låt $\mu_0$ vara det icke-molnsådda väntevärdet,
+och $\mu$ vara det molnsådda väntevärdet.
+
+$H_0: \mu = \mu_0$
+
+$H_1: \mu > \mu_0$
+
+3. 
