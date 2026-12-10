@@ -57,7 +57,7 @@ plot_hist_qq <- function(...) {
 plot_box <- function(...) {
   data <- list(...)
   boxplot(data, names = names(data),
-          xlab = "Stickprovsstorlek", ylab = "Nederbörd (tum)",
+          xlab = "Stickprov", ylab = "Nederbörd (tum)",
           col = rep_len(COLORS, length(data)))
 }
 ```
@@ -70,11 +70,11 @@ nonseed <- arizona$V3
 ```
 
 ```{r}
-plot_hist_qq(seed, nonseed, seed - nonseed)
+plot_hist_qq(Molnsådd = seed, `Icke-molnsådd` = nonseed, Diff = seed - nonseed)
 ```
 
 ```{r}
-plot_box(seed, nonseed, seed - nonseed)
+plot_box(Molnsådd = seed, `Icke-molnsådd` = nonseed, Diff = seed - nonseed)
 ```
 
 1. Datamaterialet ser ungefär exponentialfördelade ut, vilket är rimligt eftersom
@@ -118,19 +118,19 @@ seed2 <- typ2[trial == 2]
 ```
 
 ```{r}
-plot_hist_qq(nonseed1, seed1)
+plot_hist_qq(`Molnsådd 1` = seed1, `Icke-molnsådd 1` = nonseed1)
 ```
 
 ```{r}
-plot_box(nonseed1, seed1)
+plot_box(`Molnsådd 1` = seed1, `Icke-molnsådd 1` = nonseed1)
 ```
 
 ```{r}
-plot_hist_qq(nonseed2, seed2)
+plot_hist_qq(`Molnsådd 2` = seed2, `Icke-molnsådd 2` = nonseed2)
 ```
 
 ```{r}
-plot_box(nonseed2, seed2)
+plot_box(`Molnsådd 2` = seed2, `Icke-molnsådd 2` = nonseed2)
 ```
 
 ```{r}
