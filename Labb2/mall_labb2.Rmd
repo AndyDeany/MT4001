@@ -35,14 +35,19 @@ de icke-molnsådda dagar. [todo: why]
 # Uppgift 1.2
 
 ```{r}
+COLORS <- c("#4fc3f7", "#ffb74d", "#81c784")
+
 plot_hist_qq <- function(...) {
   data <- list(...)
+  colors <- rep_len(COLORS, length(data))
   old_par <- par(mfcol = c(2, length(data)))
-  for (d in data) {
+  for (i in seq_along(data)) {
+    d <- data[[i]]
     hist(d, main = sprintf("Histogram, n=%d", length(d)),
-         xlab = "Värde", ylab = "Frekvens")
-    qqnorm(d, main = sprintf("Q-Q plot, n=%d", length(d)),
-           xlab = "Teoretiska Kvantiler", ylab = "Stickprovskvantiler")
+         xlab = "Nederbörd (tum)", ylab = "Frekvens",
+         col = colors[i])
+    qqnorm(d, main = sprintf("Q-Q plot, n=%d", length(d)), pch = 21, bg = colors[i],
+           xlab = "Teoretiska kvantiler", ylab = "Stickprovskvantiler")
     qqline(d)
   }
   par(old_par)
@@ -50,10 +55,9 @@ plot_hist_qq <- function(...) {
 
 plot_box <- function(...) {
   data <- list(...)
-  boxplot(data,
-          names = sprintf("n=%d", lengths(data)),
-          xlab = "Stickprovsstorlek", ylab = "Värde",
-          col = rep_len(c("#4fc3f7", "#ffb74d", "#81c784"), length(data)))
+  boxplot(data, names = names(data),
+          xlab = "Stickprovsstorlek", ylab = "Nederbörd (tum)",
+          col = rep_len(COLORS, length(data)))
 }
 ```
 
@@ -69,7 +73,7 @@ plot_hist_qq(seed, nonseed, seed - nonseed)
 ```
 
 ```{r}
-boxplot(seed, nonseed, seed - nonseed)
+plot_box(seed, nonseed, seed - nonseed)
 ```
 
 1. Datamaterialet ser ungefär exponentialfördelade ut, vilket är rimligt eftersom
