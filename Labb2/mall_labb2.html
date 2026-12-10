@@ -493,7 +493,7 @@ icke-molnsådda dagar. [todo: why]</p></li>
 <span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>  <span class="fu">boxplot</span>(data,</span>
 <span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a>          <span class="at">names =</span> <span class="fu">sprintf</span>(<span class="st">&quot;n=%d&quot;</span>, <span class="fu">lengths</span>(data)),</span>
 <span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a>          <span class="at">xlab =</span> <span class="st">&quot;Stickprovsstorlek&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Värde&quot;</span>,</span>
-<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a>          <span class="at">col =</span> <span class="fu">c</span>(<span class="st">&quot;#4fc3f7&quot;</span>, <span class="st">&quot;#ffb74d&quot;</span>, <span class="st">&quot;#81c784&quot;</span>)[<span class="fu">seq_along</span>(data)])</span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a>          <span class="at">col =</span> <span class="fu">rep_len</span>(<span class="fu">c</span>(<span class="st">&quot;#4fc3f7&quot;</span>, <span class="st">&quot;#ffb74d&quot;</span>, <span class="st">&quot;#81c784&quot;</span>), <span class="fu">length</span>(data)))</span>
 <span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a>}</span></code></pre></div>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>arizona <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;arizona.csv&quot;</span>, <span class="at">header =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>year <span class="ot">&lt;-</span> arizona<span class="sc">$</span>V1</span>
