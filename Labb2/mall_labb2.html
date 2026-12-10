@@ -486,19 +486,20 @@ icke-molnsådda dagar. [todo: why]</p></li>
 <span id="cb1-9"><a href="#cb1-9" tabindex="-1"></a>    <span class="fu">hist</span>(d, <span class="at">main =</span> <span class="fu">sprintf</span>(<span class="st">&quot;Histogram, n=%d&quot;</span>, <span class="fu">length</span>(d)),</span>
 <span id="cb1-10"><a href="#cb1-10" tabindex="-1"></a>         <span class="at">xlab =</span> <span class="st">&quot;Nederbörd (tum)&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Frekvens&quot;</span>,</span>
 <span id="cb1-11"><a href="#cb1-11" tabindex="-1"></a>         <span class="at">col =</span> colors[i])</span>
-<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>    <span class="fu">qqnorm</span>(d, <span class="at">main =</span> <span class="fu">sprintf</span>(<span class="st">&quot;Q-Q plot, n=%d&quot;</span>, <span class="fu">length</span>(d)), <span class="at">pch =</span> <span class="dv">21</span>, <span class="at">bg =</span> colors[i],</span>
-<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>           <span class="at">xlab =</span> <span class="st">&quot;Teoretiska kvantiler&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Stickprovskvantiler&quot;</span>)</span>
-<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a>    <span class="fu">qqline</span>(d)</span>
-<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a>  }</span>
-<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>  <span class="fu">par</span>(old_par)</span>
-<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a>}</span>
-<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a></span>
-<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a>plot_box <span class="ot">&lt;-</span> <span class="cf">function</span>(...) {</span>
-<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a>  data <span class="ot">&lt;-</span> <span class="fu">list</span>(...)</span>
-<span id="cb1-21"><a href="#cb1-21" tabindex="-1"></a>  <span class="fu">boxplot</span>(data, <span class="at">names =</span> <span class="fu">names</span>(data),</span>
-<span id="cb1-22"><a href="#cb1-22" tabindex="-1"></a>          <span class="at">xlab =</span> <span class="st">&quot;Stickprovsstorlek&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Nederbörd (tum)&quot;</span>,</span>
-<span id="cb1-23"><a href="#cb1-23" tabindex="-1"></a>          <span class="at">col =</span> <span class="fu">rep_len</span>(COLORS, <span class="fu">length</span>(data)))</span>
-<span id="cb1-24"><a href="#cb1-24" tabindex="-1"></a>}</span></code></pre></div>
+<span id="cb1-12"><a href="#cb1-12" tabindex="-1"></a>    <span class="fu">qqnorm</span>(d, <span class="at">main =</span> <span class="fu">sprintf</span>(<span class="st">&quot;Q-Q plot, n=%d&quot;</span>, <span class="fu">length</span>(d)),</span>
+<span id="cb1-13"><a href="#cb1-13" tabindex="-1"></a>           <span class="at">xlab =</span> <span class="st">&quot;Teoretiska kvantiler&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Stickprovskvantiler&quot;</span>,</span>
+<span id="cb1-14"><a href="#cb1-14" tabindex="-1"></a>           <span class="at">pch =</span> <span class="dv">21</span>, <span class="at">bg =</span> colors[i])</span>
+<span id="cb1-15"><a href="#cb1-15" tabindex="-1"></a>    <span class="fu">qqline</span>(d)</span>
+<span id="cb1-16"><a href="#cb1-16" tabindex="-1"></a>  }</span>
+<span id="cb1-17"><a href="#cb1-17" tabindex="-1"></a>  <span class="fu">par</span>(old_par)</span>
+<span id="cb1-18"><a href="#cb1-18" tabindex="-1"></a>}</span>
+<span id="cb1-19"><a href="#cb1-19" tabindex="-1"></a></span>
+<span id="cb1-20"><a href="#cb1-20" tabindex="-1"></a>plot_box <span class="ot">&lt;-</span> <span class="cf">function</span>(...) {</span>
+<span id="cb1-21"><a href="#cb1-21" tabindex="-1"></a>  data <span class="ot">&lt;-</span> <span class="fu">list</span>(...)</span>
+<span id="cb1-22"><a href="#cb1-22" tabindex="-1"></a>  <span class="fu">boxplot</span>(data, <span class="at">names =</span> <span class="fu">names</span>(data),</span>
+<span id="cb1-23"><a href="#cb1-23" tabindex="-1"></a>          <span class="at">xlab =</span> <span class="st">&quot;Stickprovsstorlek&quot;</span>, <span class="at">ylab =</span> <span class="st">&quot;Nederbörd (tum)&quot;</span>,</span>
+<span id="cb1-24"><a href="#cb1-24" tabindex="-1"></a>          <span class="at">col =</span> <span class="fu">rep_len</span>(COLORS, <span class="fu">length</span>(data)))</span>
+<span id="cb1-25"><a href="#cb1-25" tabindex="-1"></a>}</span></code></pre></div>
 <div class="sourceCode" id="cb2"><pre class="sourceCode r"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" tabindex="-1"></a>arizona <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">&quot;arizona.csv&quot;</span>, <span class="at">header =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb2-2"><a href="#cb2-2" tabindex="-1"></a>year <span class="ot">&lt;-</span> arizona<span class="sc">$</span>V1</span>
 <span id="cb2-3"><a href="#cb2-3" tabindex="-1"></a>seed <span class="ot">&lt;-</span> arizona<span class="sc">$</span>V2</span>

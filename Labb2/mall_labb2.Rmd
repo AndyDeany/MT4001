@@ -46,8 +46,9 @@ plot_hist_qq <- function(...) {
     hist(d, main = sprintf("Histogram, n=%d", length(d)),
          xlab = "Nederbörd (tum)", ylab = "Frekvens",
          col = colors[i])
-    qqnorm(d, main = sprintf("Q-Q plot, n=%d", length(d)), pch = 21, bg = colors[i],
-           xlab = "Teoretiska kvantiler", ylab = "Stickprovskvantiler")
+    qqnorm(d, main = sprintf("Q-Q plot, n=%d", length(d)),
+           xlab = "Teoretiska kvantiler", ylab = "Stickprovskvantiler",
+           pch = 21, bg = colors[i])
     qqline(d)
   }
   par(old_par)
