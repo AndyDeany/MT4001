@@ -127,6 +127,7 @@ Wilcoxons teckenrangtest. Vi ska använda en felrisk på 5 %.
 
 ```{r}
 w <- wilcox.test(seed, nonseed, paired = TRUE, alternative = "greater", mu = 0, conf.int = TRUE)
+w
 ```
 
 Testet ger en skattad medianskillnad på `r round(w$estimate, 3)` tum, med ett
@@ -141,14 +142,21 @@ Den skattade medianskillnaden är faktiskt negativ, så data stödjer inte någo
 
 \newpage
 
-
 ## Uppgift 2.1
 
-1. Slumptal gör valet slumpmässigt; människor är dåliga på att vara
-slumpmässigt.
+1\. Slumptalsgenerator används för att undvika att meteorologens egna 
+bedömningar påverkar vilka dagar som får molnsådd.
+Om meteorologen själv fick bestämma skulle hen kunna välja dagar 
+då det redan verkar mer sannolikt att det kommer att regna, eller tvärtom.
+Då skulle skillnader i nederbörd kunna bero på väderförhållandena och inte
+på själva molnsådden.
 
-2. 
+<br>
 
+2\. Vi vill undersöka om molnsådd ökar mängden nederbörd. Vi gör därför
+ett ensidigt test för vart och ett av de två områdena. Till skillnad från Arizona är observationerna här oberoende. Varje dag tillhör antingen gruppen med molnsådd eller gruppen utan molnsådd, och dagarna har inte parats ihop. Därför använder vi inte ett parvist test.
+
+Först undersöker vi fördelningarna grafiskt med hjälp av histogram och QQ-plottar. Om materialet verkar vara approximativt normalfördelat använder vi Welch's oberoende tvåstickprovs t-test för att jämföra medelvärdet mellan grupperna. Om materialet däremot inte verkar vara normalfördelat använder vi Wilcoxons rangsummetest (Mann–Whitney-test), som jämför två oberoende stickprov utan krav på normalfördelning. Vi genomför ett separat test för område typ 1 och område typ 2.
 
 ## Uppgift 2.2
 
@@ -160,30 +168,101 @@ typ2 <- oregon$V3
 
 nonseed1 <- typ1[trial == 1]
 seed1 <- typ1[trial == 2]
+
 nonseed2 <- typ2[trial == 1]
 seed2 <- typ2[trial == 2]
 ```
 
-```{r}
-plot_hist_qq(`Molnsådd 1` = seed1, `Icke-molnsådd 1` = nonseed1)
+Vi har 13 dagar utan molnsådd och 22 dagar med molnsådd. Vi undersöker
+fördelningarna för de två grupperna i respektive område med histogram,
+QQ-plottar och boxplottar.
+
+```{r fig.cap = "Histogram och QQ-plottar för nederbörd i område typ 1, uppdelat på dagar med och utan molnsådd."}
+plot_hist_qq(`Molnsådd` = seed1, `Icke-molnsådd` = nonseed1)
 ```
 
-```{r}
-plot_box(`Molnsådd 1` = seed1, `Icke-molnsådd 1` = nonseed1)
+```{r fig.cap = "Boxplottar för nederbörd i område typ 1, uppdelat på dagar med och utan molnsådd."}
+plot_box(`Molnsådd` = seed1, `Icke-molnsådd` = nonseed1)
 ```
 
-```{r}
-plot_hist_qq(`Molnsådd 2` = seed2, `Icke-molnsådd 2` = nonseed2)
+```{r fig.cap = "Histogram och QQ-plottar för nederbörd i område typ 2, uppdelat på dagar med och utan molnsådd."}
+plot_hist_qq(`Molnsådd` = seed2, `Icke-molnsådd` = nonseed2)
 ```
 
-```{r}
-plot_box(`Molnsådd 2` = seed2, `Icke-molnsådd 2` = nonseed2)
+```{r fig.cap = "Boxplottar för nederbörd i område typ 2, uppdelat på dagar med och utan molnsådd."}
+plot_box(`Molnsådd` = seed2, `Icke-molnsådd` = nonseed2)
 ```
 
-```{r}
-wilcox.test(seed1, nonseed1, alternative = "greater", conf.int = TRUE)
-```
+I figur 3 och 4 ser vi att nederbörden i område typ 1 är något
+högerskev. QQ-plottarna följer inte helt en rät linje, men avvikelsen från
+normalfördelning är inte lika tydlig som för område typ 2.
+
+I figur 5 och 6 ser vi att område typ 2 också har en högerskev fördelning.
+QQ-plottarna visar tydligare avvikelser från en rät linje, och det finns
+flera små värden. Materialet verkar alltså inte vara normalfördelat.
+Vi kan inte säkert säga att någon av fördelningarna följer en viss
+teoretisk fördelning.
+
+<br>
+
+Vi vill undersöka om molnsådd ökar mängden nederbörd. Eftersom
+observationerna är oberoende formulerar vi hypoteserna genom att jämföra
+medianen i gruppen med molnsådd med medianen i gruppen utan molnsådd.
+Vi gör detta separat för de två områdestyperna.
+
+
+För område typ 1:
+
+$H_0:$ Nederbördsfördelningarna är lika (ingen systematisk förskjutning).
+
+$H_1:$ Nederbördsfördelningen vid molnsådd är förskjuten mot högre värden.
+
+Vi testar på motsvarande sätt för område typ 2.
+
+<br>
+
+Eftersom grupperna består av oberoende observationer och data inte
+verkar vara normalfördelade använder vi Wilcoxons rangsummetest. Vi
+använder alternativet `"greater"` eftersom vi vill testa om nederbörden
+är högre vid molnsådd. Signifikansnivån är 5 %.
+
+**Område typ 1:**
 
 ```{r}
-wilcox.test(seed2, nonseed2, alternative = "greater", conf.int = TRUE)
+w1 <- wilcox.test(seed1, nonseed1,
+                  alternative = "greater",
+                  conf.int = TRUE)
+w1
 ```
+
+Medianen i gruppen med molnsådd är
+`r round(median(seed1), 4)` tum, jämfört med
+`r round(median(nonseed1), 4)` tum i gruppen utan molnsådd.
+Testet ger p-värdet
+`r round(w1$p.value, 3)`, vilket är större än 0.05.
+Vi förkastar därför inte nollhypotesen. Vi har alltså inte tillräckligt
+statistiskt stöd för att säga att molnsådd ökar nederbörden i område typ 1.
+
+<br>
+
+**Område typ 2:**
+
+```{r}
+w2 <- wilcox.test(seed2, nonseed2,
+                  alternative = "greater",
+                  conf.int = TRUE)
+w2
+```
+
+Medianen i gruppen med molnsådd är
+`r round(median(seed2), 4)` tum, jämfört med
+`r round(median(nonseed2), 4)` tum i gruppen utan molnsådd.
+Testet ger p-värdet
+`r round(w2$p.value, 3)`, vilket också är större än 0.05.
+Vi förkastar därför inte nollhypotesen. Vi har alltså inte tillräckligt
+statistiskt stöd för att säga att molnsådd ökar nederbörden i område typ 2.
+
+Sammanfattningsvis visar inget av testen en statistiskt säkerställd ökning
+av nederbörden efter molnsådd. Även om stickprovsmedianen är något högre
+för molnsådd i område typ 2, är skillnaden inte statistiskt signifikant.
+I område typ 1 är medianen till och med något lägre för molnsådd.
