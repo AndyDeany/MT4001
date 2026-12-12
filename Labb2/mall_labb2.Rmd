@@ -13,6 +13,10 @@ output:
 \renewcommand{\figurename}{Figur}
 \renewcommand{\tablename}{Tabell}
 
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(fig.width = 10, fig.height = 8, out.width = "100%")
+```
+
 # Uppgift 1.1
 
 1\. Sommaren delas in i tvådagarsperioder för att undvika att vädervariationen
@@ -54,7 +58,7 @@ plot_hist_qq <- function(...) {
   data <- list(...)
   names <- names(data)
   colors <- rep_len(COLORS, length(data))
-  old_par <- par(mfcol = c(2, length(data)))
+  old_par <- par(mfcol = c(2, length(data)), cex = 1)
   for (i in seq_along(data)) {
     d <- data[[i]]
     name <- names[i]
