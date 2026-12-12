@@ -14,42 +14,50 @@ output:
 \renewcommand{\tablename}{Tabell}
 
 ```{r setup, include = FALSE}
-knitr::opts_chunk$set(fig.width = 10, fig.height = 8, out.width = "100%")
+knitr::opts_chunk$set(fig.width = 10, fig.height = 10, out.width = "100%")
 ```
 
-# Uppgift 1.1
+# Uppgift 1: Molnsådd i Arizona
+
+Under somrarna 1957–1960 genomfördes försök i Arizona för att undersöka om
+molnsådd kan öka nederbörden. Försöksperioden under varje sommar delades in i
+tvådagarsperioder, där en slumpmässigt vald dag bland dessa fick molnsådd
+och den andra inte. Nederbörden (i tum) mättes under eftermiddagen.
+Datamaterialet består av 68 sådana par.
+
+
+## Uppgift 1.1
 
 1\. Sommaren delas in i tvådagarsperioder för att undvika att vädervariationen
 ska påverka resultaten. Två intilliggande dagar brukar ha liknande väder,
 alltså får vi jämförbara par.
 
 Om vi istället singlade slant för att bestämma dagarna för molnsådd,
-och råkade få fler dagar med molnsådd i Juni (som kanske har större naturlig
+och råkade få fler dagar med molnsådd i juni (som kanske har större naturlig
 nederbörd) kan resultaten bli snedvridna.
 
 <br>
 
 2\. Vilken dag i varje tvådagarsperiod som får molnsådd väljs slumpmässigt
-för att undvika att skillnader mellan den första och den andra observerade
-dagen ska blandas ihop med påverkan av molnsådd. Slumpningen tar inte bort
-sådana skillnader, men det gör att de inte systematiskt sammanfaller med
-molnsådden.
+för att undvika att skillnader mellan den första och den andra dagen ska blandas
+ihop med effekten av molnsådd. Slumpningen tar inte bort sådana skillnader,
+men den gör att de inte systematiskt sammanfaller med molnsådden.
 
 <br>
 
-3\. Vi vill göra en hypotestest för att avgöra om molnsådd ökar mängden
+3\. Vi vill göra ett hypotestest för att avgöra om molnsådd ökar mängden
 nederbörd, alltså ett ensidigt test.
-Vi har data i par, och alltså vill vi utnyttja detta i vår test.
-Vi måste också ta hänsyn till faktumet att de två datapunkterna i varje par
+Vi har data i par, och därför vill vi utnyttja detta i vårt test.
+Vi måste också ta hänsyn till att de två datapunkterna i varje par
 är beroende av varandra.
 
 Om skillnaderna anses normalfördelade använder vi ett parvist t-test, men 
 detta är osannolikt för nederbörd, som ofta är högerskev och innehåller många
-nollor. I fallet att datan inte kan antas vara normalfördelade
-använder vi Wilcoxons teckenrangtest.
+nollor. Om skillnaderna inte kan antas vara normalfördelade använder vi
+istället Wilcoxons teckenrangtest.
 
 
-# Uppgift 1.2
+## Uppgift 1.2
 
 ```{r}
 COLORS <- c("#4fc3f7", "#ffb74d", "#81c784")
@@ -63,7 +71,7 @@ plot_hist_qq <- function(...) {
     d <- data[[i]]
     name <- names[i]
     hist(d, main = sprintf("%s (n=%d)", name, length(d)),
-         xlab = "Nederbörd (tum)", ylab = "Antalet dagar",
+         xlab = "Nederbörd (tum)", ylab = "Antal dagar",
          col = colors[i])
     qqnorm(d, main = sprintf("%s, QQ-plot", name),
            xlab = "Teoretiska kvantiler", ylab = "Stickprovskvantiler",
@@ -87,49 +95,54 @@ seed <- arizona$V2
 nonseed <- arizona$V3
 ```
 
-```{r fig.cap = "Histogram och QQ-plottar över molnsådda dagar, icke-molnsådda dagar, samt nettoökningen i nederbörd av den molnsådda dagen i varje par."}
+```{r fig.cap = "Histogram och QQ-plottar över molnsådda dagar, icke-molnsådda dagar, samt differensen (molnsådd - icke-molnsådd) i varje par."}
 plot_hist_qq(Molnsådd = seed, `Icke-molnsådd` = nonseed, Diff = seed - nonseed)
 ```
 
-```{r fig.cap = "Boxplottar över molnsådda dagar, icke-molnsådda dagar, samt nettoökningen i nederbörd av den molnsådda dagen i varje par."}
+```{r fig.cap = "Boxplottar över molnsådda dagar, icke-molnsådda dagar, samt differensen (molnsådd - icke-molnsådd) i varje par."}
 plot_box(Molnsådd = seed, `Icke-molnsådd` = nonseed, Diff = seed - nonseed)
 ```
 
-1\. Från figur 1 ser vi att datamaterialet ser inte normalfördelat ut,
-fast ungefär exponentialfördelade ut.
-Detta är rimligt eftersom vatten samlar i molnen till en "slumpmässig"
-tidspunkt, då det börjar regnar och allt samlat vatten faller ner.
+1\. Vi ser från figur 1 (histogrammen är inte klockformade, QQ-plottarna följer
+inte en rät linje) och figur 2 (många extremvärden) att datamaterialet inte
+verkar vara normalfördelat, utan snarare ungefär exponentialfördelat.
+
+Differensen ser varken normalfördelad eller exponentialfördelad ut.
+Dess fördelning är starkt koncentrerad kring 0, med tjocka svansar.
 
 <br>
 
-2\. Vår hypoteser är följande:
+2\. Låt $D$ vara skillnaden (molnsådd - icke-molnsådd) i varje par.
+Våra hypoteser är följande:
 
-$H_0:$ Molnsådd påverkar inte nederbörd.
+$H_0:$ Molnsådd påverkar inte nederbörden; $\operatorname{median}(D) = 0$.
 
-$H_1:$ Molnsådd ökar mängden nederbörd.
+$H_1:$ Molnsådd ökar mängden nederbörd; $\operatorname{median}(D) > 0$.
 
 <br>
 
-3\. Eftersom datamaterialet inte verkar vara normalfördelat kommer vi utföra
-Wilcoxons teckenrangtest. Vi ska använda en felrisk av 5%.
+3\. Eftersom skillnaderna inte verkar vara normalfördelade kommer vi utföra
+Wilcoxons teckenrangtest. Vi ska använda en felrisk på 5 %.
 
 
 ```{r}
 w <- wilcox.test(seed, nonseed, paired = TRUE, alternative = "greater", mu = 0, conf.int = TRUE)
 ```
 
-Testen ger en median skillnad av `r round(w$estimate, 3)` tum, med ett
-konfidensintervall av $[`r round(w$conf.int[1], 3)`, \infty)$ tum.
+Testet ger en skattad medianskillnad på `r round(w$estimate, 3)` tum, med ett
+ensidigt 95 %-konfidensintervall på $[`r round(w$conf.int[1], 3)`, \infty)$ tum.
 
 Vi får p-värdet $p = `r round(w$p.value, 3)`$,
-vilket är märkbart större än 0.05 (vår felrisk).
+vilket är betydligt större än 0.05 (vår felrisk).
 Alltså förkastar vi **inte** $H_0$.
 Vi kan således inte dra slutsatsen att molnsådd ökar mängden nederbörd.
+Den skattade medianskillnaden är faktiskt negativ, alltså stödjar inte data
+någon ökning alls.
 
 \newpage
 
 
-# Uppgift 2.1
+## Uppgift 2.1
 
 1. Slumptal gör valet slumpmässigt; människor är dåliga på att vara
 slumpmässigt.
@@ -137,7 +150,7 @@ slumpmässigt.
 2. 
 
 
-# Uppgift 2.2
+## Uppgift 2.2
 
 ```{r}
 oregon <- read.csv("oregon.csv", header = FALSE)
