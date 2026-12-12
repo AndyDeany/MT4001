@@ -136,8 +136,8 @@ Vi får p-värdet $p = `r round(w$p.value, 3)`$,
 vilket är betydligt större än 0.05 (vår felrisk).
 Alltså förkastar vi **inte** $H_0$.
 Vi kan således inte dra slutsatsen att molnsådd ökar mängden nederbörd.
-Den skattade medianskillnaden är faktiskt negativ, alltså stödjar inte data
-någon ökning alls.
+Den skattade medianskillnaden är faktiskt negativ, så data stödjer inte någon
+ökning alls.
 
 \newpage
 
