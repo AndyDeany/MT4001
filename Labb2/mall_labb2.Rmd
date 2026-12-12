@@ -64,7 +64,7 @@ plot_hist_qq <- function(...) {
     name <- names[i]
     l <- length(d)
     hist(d, main = sprintf("%s histogram (n=%d)", name, l),
-         xlab = "Nederbörd (tum)", ylab = "Frekvens",
+         xlab = "Nederbörd (tum)", ylab = "Antalet dagar",
          col = colors[i])
     qqnorm(d, main = sprintf("%s QQ-plot (n=%d)", name, l),
            xlab = "Teoretiska kvantiler", ylab = "Stickprovskvantiler",
