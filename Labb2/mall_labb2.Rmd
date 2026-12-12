@@ -15,21 +15,32 @@ output:
 
 # Uppgift 1.1
 
-1. Sommaren delas i tvådagarsperioder för att undvika att väder variationen ska
-påverka resultater. Till exempel, om man istället singlar en slant för att
-bestämma dagarna för molnsåddning, och man råkar har fler dagar med moldsådd i
-Juni (som kanske har ökad mängder naturlig regn) kan det gör resultaterna
-biased.
+1. Sommaren delas in i tvådagarsperioder för att undvika att vädervariationen
+ska påverka resultaten. Två intilliggande dagar brukar ha liknande väder,
+alltså får vi jämförbara par.
 
-2. Dagen som för målnsåddning från en tvådagarsperiod väljs slumpmässigt
-för att undvika att förseningar i påverkningarna av molnsådd ska syns i
-resultatet. Om man till exempel genomför molnsådd alltid på första dagen,
-och den tar ett dyng innan den gör något, kommer det ser ut som att
-de icke-molnsådda dagar har mer regn.
+Om vi istället singlade slant för att bestämma dagarna för molnsåddn,
+och råkade få fler dagar med molnsådd i Juni (som kanske har större naturlig
+nederbörd) kan resultaten bli snedvridna.
 
-3. För att avgöra om molnsådd ökar mängden nederbörd måste vi göra en
-hypotestest, då vi jämföra medelvärdet av de molnsådda dagar med
-de icke-molnsådda dagar. [todo: why]
+
+2. Vilken dag i varje tvådagarsperiod som får molnsådd väljs slumpmässigt
+för att undvika att skillnader mellan den första och den andra observerade
+dagen ska blandas ihop med påverkan av molnsådd. Slumpningen tar inte bort
+sådana skillnader, men det gör att de inte systematiskt sammanfaller med
+molnsådden.
+
+
+3. Vi vill göra en hypotestest för att avgöra om molnsådd ökar mängden
+nederbörd, alltså ett ensidigt test.
+Vi har data i par, och alltså vill vi utnyttja detta i vår test.
+Vi måste också ta hänsyn till faktumet att de två datapunkterna i varje par
+är beroende av varandra.
+
+Om skillnaderna anses normalfördelade använder vi ett parvist t-test, men 
+detta är osannolikt för nederbörd, som ofta är högerskev och innehåller många
+nollor. I fallet att datan inte kan antas vara normalfördelade
+använder vi Wilcoxons teckenrangtest.
 
 
 # Uppgift 1.2
