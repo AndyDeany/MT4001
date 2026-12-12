@@ -15,7 +15,7 @@ output:
 
 # Uppgift 1.1
 
-1. Sommaren delas in i tvådagarsperioder för att undvika att vädervariationen
+1\. Sommaren delas in i tvådagarsperioder för att undvika att vädervariationen
 ska påverka resultaten. Två intilliggande dagar brukar ha liknande väder,
 alltså får vi jämförbara par.
 
@@ -23,15 +23,17 @@ Om vi istället singlade slant för att bestämma dagarna för molnsåddn,
 och råkade få fler dagar med molnsådd i Juni (som kanske har större naturlig
 nederbörd) kan resultaten bli snedvridna.
 
+<br>
 
-2. Vilken dag i varje tvådagarsperiod som får molnsådd väljs slumpmässigt
+2\. Vilken dag i varje tvådagarsperiod som får molnsådd väljs slumpmässigt
 för att undvika att skillnader mellan den första och den andra observerade
 dagen ska blandas ihop med påverkan av molnsådd. Slumpningen tar inte bort
 sådana skillnader, men det gör att de inte systematiskt sammanfaller med
 molnsådden.
 
+<br>
 
-3. Vi vill göra en hypotestest för att avgöra om molnsådd ökar mängden
+3\. Vi vill göra en hypotestest för att avgöra om molnsådd ökar mängden
 nederbörd, alltså ett ensidigt test.
 Vi har data i par, och alltså vill vi utnyttja detta i vår test.
 Vi måste också ta hänsyn till faktumet att de två datapunkterna i varje par
