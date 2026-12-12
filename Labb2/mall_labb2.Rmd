@@ -82,7 +82,7 @@ seed <- arizona$V2
 nonseed <- arizona$V3
 ```
 
-```{r}
+```{r fig.cap="Histogram och QQ-plottar över molnsådda dagar och icke-molnsådda dagar, samt nettoökningen i nederbörd av den molnsådda dagen."}
 plot_hist_qq(Molnsådd = seed, `Icke-molnsådd` = nonseed, Diff = seed - nonseed)
 ```
 
