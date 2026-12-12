@@ -52,14 +52,17 @@ COLORS <- c("#4fc3f7", "#ffb74d", "#81c784")
 
 plot_hist_qq <- function(...) {
   data <- list(...)
+  names <- names(data)
   colors <- rep_len(COLORS, length(data))
   old_par <- par(mfcol = c(2, length(data)))
   for (i in seq_along(data)) {
     d <- data[[i]]
-    hist(d, main = sprintf("Histogram, n=%d", length(d)),
+    name <- names[i]
+    l <- length(d)
+    hist(d, main = sprintf("%s histogram (n=%d)", name, l),
          xlab = "Nederbörd (tum)", ylab = "Frekvens",
          col = colors[i])
-    qqnorm(d, main = sprintf("Q-Q plot, n=%d", length(d)),
+    qqnorm(d, main = sprintf("%s QQ-plot (n=%d)", name, l),
            xlab = "Teoretiska kvantiler", ylab = "Stickprovskvantiler",
            pch = 21, bg = colors[i])
     qqline(d)
@@ -69,9 +72,8 @@ plot_hist_qq <- function(...) {
 
 plot_box <- function(...) {
   data <- list(...)
-  boxplot(data, names = names(data),
-          xlab = "Stickprov", ylab = "Nederbörd (tum)",
-          col = rep_len(COLORS, length(data)))
+  colors <- rep_len(COLORS, length(data))
+  boxplot(data, names = names(data), ylab = "Nederbörd (tum)", col = colors)
 }
 ```
 
@@ -82,7 +84,7 @@ seed <- arizona$V2
 nonseed <- arizona$V3
 ```
 
-```{r fig.cap="Histogram och QQ-plottar över molnsådda dagar och icke-molnsådda dagar, samt nettoökningen i nederbörd av den molnsådda dagen."}
+```{r fig.cap="Histogram och QQ-plottar över molnsådda dagar, icke-molnsådda dagar, samt nettoökningen i nederbörd av den molnsådda dagen."}
 plot_hist_qq(Molnsådd = seed, `Icke-molnsådd` = nonseed, Diff = seed - nonseed)
 ```
 
