@@ -127,7 +127,6 @@ Wilcoxons teckenrangtest. Vi ska använda en felrisk på 5 %.
 
 ```{r}
 w <- wilcox.test(seed, nonseed, paired = TRUE, alternative = "greater", mu = 0, conf.int = TRUE)
-w
 ```
 
 Testet ger en skattad medianskillnad på `r round(w$estimate, 3)` tum, med ett
